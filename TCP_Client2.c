@@ -1,11 +1,9 @@
 /**********************************************
-*  Filename: TCP Client.c
-*  Description: Basic TCP comms
-*  Author: Bob Turney
-*  Date: 3/7/2024
-*  Note: gcc -o Client Client.c
-*        ./Client
-*        ./Server
+*  Filename: TCP_Client2.c
+*  Description: TCP client for banking app
+*  Author: Noah Rethwisch
+*  Date: 12/7/2026
+*  Compile: gcc -o Client TCP_Client2.c
 ***********************************************/  
 #include <stdio.h>
 #include <stdlib.h>
