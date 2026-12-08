@@ -19,7 +19,7 @@
 // define some constants 
 #define MAX 256
 #define SERVER_HOST "localhost"
-#define SERVER_IP "127.0.0.1"//"192.168.24.27" //"127.0.0.1" $hostname -I
+#define SERVER_IP "172.18.87.93"//"192.168.24.27" //"127.0.0.1" $hostname -I
 #define BUFLEN 256
 #define SERVER_PORT 1234
 
@@ -36,14 +36,15 @@ int main (void)
   client_init();
   while (strcmp(line,"quit")) // processing loop
   {
-    printf("input a line\n");
+    n = read(sock, ans, MAX);
+    printf("%s", ans);
     bzero(line, MAX);
     fgets(line, MAX, stdin);
     line[strlen(line)-1] = 0; //remove the \n
+    if(strcmp(line, "exit") == 0){
+        return 0;
+    }
     n = write(sock, line, MAX);
-    printf("client wrote %s\n", line);
-    n = read(sock, ans, MAX);
-    printf("client read %s\n", ans);
   }
   
   return 0;
