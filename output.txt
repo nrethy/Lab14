@@ -1,4 +1,12 @@
-Mon Dec  7 20:32:41 2026
+Mon Dec  7 20:50:24 2026
 
  - Account 123 - Withdrawal of $200.00 successful. New Balance: $800.00
+
+Mon Dec  7 20:50:27 2026
+
+ - Account 123 - Withdrawal of $1000.00 unsuccessful. New Balance: $800.00
+
+Mon Dec  7 20:50:30 2026
+
+ - Account 123 - Deposit of $500.00 successful. New Balance: $1300.00
 
