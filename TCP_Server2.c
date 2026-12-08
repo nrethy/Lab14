@@ -16,6 +16,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
+#include <time.h>
 
 // define some constants 
 #define MAX 256
@@ -37,6 +38,11 @@ struct account{
 
 int main (void)
 {
+  FILE *fp = fopen("output.txt", "w");
+  if(fp == NULL){
+    perror("fopen");
+    return 1;
+  }
   int acc_count = 1;
   struct account *accounts = malloc(acc_count * sizeof(struct account));
   accounts[0].pin = 123;
@@ -88,32 +94,37 @@ int main (void)
             n = recvfrom(csock, line, MAX, 0, NULL, NULL);
             char first[12];
             char message[MAX];
+            time_t now = time(NULL);
+            char log[MAX];
             double amount = 0;
             sscanf(line,"%11s %lf",first,&amount);
             if(strcmp(first, "withdraw") == 0){
                 if(accounts[acc].balance - amount < 0){
-                    send(csock, "Overdraft, this withdrawal excedes your balance\nEnter command (withdraw <amount>, deposit <amount>, balance, exit): ", MAX, 0);
+                    strcpy(message, "Overdraft, this withdrawal excedes your balance\nEnter command (withdraw <amount>, deposit <amount>, balance, exit): ");
+                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf unsuccessful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
                 }else{
                     accounts[acc].balance-=amount;
-                    snprintf(message, MAX, "Your new balance is %.2f, Your withdrawal of %.2f was successful\n%s", accounts[acc].balance, amount, command);
-                    send(csock, message, MAX, 0); 
+                    snprintf(message, MAX, "Your new balance is %.2f, Your withdrawal of %.2f was successful\n%s", accounts[acc].balance, amount, command); 
+                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf successful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
                 }
             }else if(strcmp(first, "deposit") == 0){
                 accounts[acc].balance+=amount;
                 snprintf(message, MAX, "Your new balance is %.2f, deposit of %.2f was successful\n%s", accounts[acc].balance, amount, command);
-                send(csock, message, MAX, 0);
+                snprintf(log, MAX, "%s\n - Account %d - Deposit of $%.2lf unsuccessful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
             }else if(strcmp(first, "balance") == 0){
                 snprintf(message, MAX, "Your new balance is %.2f\n%s", accounts[acc].balance, command);
-                send(csock, message, MAX, 0);
             }else if(strcmp(first, "exit") == 0){
                 return 0;
             }else{
                 snprintf(message, MAX, "Invalid Response\n%s", command);
-                send(csock,message, MAX, 0);
+                strcpy(log, "");
             }
-            strcpy(first, "");
+            send(csock,message,MAX,0);
+            fprintf(fp, "%s", log);
+            fflush(fp);
         }
     }
+    fclose(fp);
     return 0;
   }
 }
