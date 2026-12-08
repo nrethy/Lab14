@@ -41,10 +41,10 @@ int main (void)
     bzero(line, MAX);
     fgets(line, MAX, stdin);
     line[strlen(line)-1] = 0; //remove the \n
+    n = write(sock, line, MAX);
     if(strcmp(line, "exit") == 0){
         return 0;
     }
-    n = write(sock, line, MAX);
   }
   
   return 0;

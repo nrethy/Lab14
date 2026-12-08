@@ -101,19 +101,20 @@ int main (void)
             if(strcmp(first, "withdraw") == 0){
                 if(accounts[acc].balance - amount < 0){
                     strcpy(message, "Overdraft, this withdrawal excedes your balance\nEnter command (withdraw <amount>, deposit <amount>, balance, exit): ");
-                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf unsuccessful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
+                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf unsuccessful. New Balance: $%.2lf\n\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
                 }else{
                     accounts[acc].balance-=amount;
                     snprintf(message, MAX, "Your new balance is %.2f, Your withdrawal of %.2f was successful\n%s", accounts[acc].balance, amount, command); 
-                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf successful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
+                    snprintf(log, MAX, "%s\n - Account %d - Withdrawal of $%.2lf successful. New Balance: $%.2lf\n\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
                 }
             }else if(strcmp(first, "deposit") == 0){
                 accounts[acc].balance+=amount;
                 snprintf(message, MAX, "Your new balance is %.2f, deposit of %.2f was successful\n%s", accounts[acc].balance, amount, command);
-                snprintf(log, MAX, "%s\n - Account %d - Deposit of $%.2lf unsuccessful. New Balance: $%.2lf\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
+                snprintf(log, MAX, "%s\n - Account %d - Deposit of $%.2lf successful. New Balance: $%.2lf\n\n",ctime(&now),accounts[acc].pin, amount,accounts[acc].balance);
             }else if(strcmp(first, "balance") == 0){
-                snprintf(message, MAX, "Your new balance is %.2f\n%s", accounts[acc].balance, command);
+                snprintf(message, MAX, "Your balance is %.2f\n%s", accounts[acc].balance, command);
             }else if(strcmp(first, "exit") == 0){
+                strcpy(log, "");
                 return 0;
             }else{
                 snprintf(message, MAX, "Invalid Response\n%s", command);
