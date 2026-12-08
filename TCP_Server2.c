@@ -60,7 +60,6 @@ int main (void)
         printf("Client: IP= %s port=%d \n", inet_ntoa(client_addr.sin_addr), ntohs(client_addr.sin_port));
     
     while(1){
-        printf("we got here\n");
         int acc;
         strcpy(line, acc_query);
         send(csock, line, MAX, 0);

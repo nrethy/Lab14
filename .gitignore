@@ -1,0 +1,6 @@
+*.d
+*.o
+*.mpg
+*.swp
+client
+server
